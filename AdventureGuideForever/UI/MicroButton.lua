@@ -1,6 +1,6 @@
 -- Our own Adventure Guide button on the menu bar (the micro menu).
 -- Forever keeps Blizzard's EJMicroButton but leaves it off the bar, so we add a button of
--- our own, styled like its neighbours, right after the Collections button. It opens the
+-- our own, styled like its neighbours, at the end of the bar. It opens the
 -- guide, shows a tooltip with the keybind, and looks pressed while the guide is open.
 
 local _, AG = ...
@@ -215,15 +215,12 @@ local function rightmostSibling(menu, except)
 	return best
 end
 
+-- Sit at the end of the bar, anchored to its last button. We never join the bar's own
+-- layout (no layoutIndex, no MicroMenu:Layout()): that taints Blizzard's sizing, and when
+-- Edit Mode re-lays out the bar in combat, MicroMenuContainer:SetSize() gets blocked
+-- (ADDON_ACTION_BLOCKED). Anchoring our frame to theirs only moves ours, so it stays clean.
 local function place(button, menu)
-	local after = CollectionsMicroButton
-	if menu.Layout and after and after.layoutIndex then
-		-- Join the bar's own layout, right after Collections.
-		button.layoutIndex = after.layoutIndex + 0.5
-		menu:Layout()
-		if button:GetNumPoints() > 0 then return end
-	end
-	local anchor = after and after:IsShown() and after or rightmostSibling(menu, button)
+	local anchor = rightmostSibling(menu, button)
 	button:ClearAllPoints()
 	if anchor then
 		button:SetPoint("LEFT", anchor, "RIGHT", 1, 0)

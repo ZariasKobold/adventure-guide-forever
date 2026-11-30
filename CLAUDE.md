@@ -41,7 +41,7 @@ Tests load the real addon files in Lua 5.1. When you add a Lua file, add it to *
 
 - Client 1.60.1, **Interface 16001**, TOC suffix `_Forever.toc`. Runs the **modern Midnight (12.x) UI and API**, not Classic's.
 - `Blizzard_EncounterJournal` ships but refuses to load (`WRONG_GAME_TYPE`), and all EJ_* data is empty. So the addon supplies its own data.
-- Shift+J is still bound to `TOGGLEENCOUNTERJOURNAL` but opens Guild & Communities, so we claim it with `SetOverrideBindingClick`. `EJMicroButton` exists but is not on the menu bar, so `UI/MicroButton.lua` adds our own after Collections: the Dragonflight `UI-HUD-MicroMenu-AdventureGuide-*` icon atlas exists, and the frame is copied from the neighbour's `Background`/`PushedBackground` (verified Nov 17, 2026).
+- Shift+J is still bound to `TOGGLEENCOUNTERJOURNAL` but opens Guild & Communities, so we claim it with `SetOverrideBindingClick`. `EJMicroButton` exists but is not on the menu bar, so `UI/MicroButton.lua` adds our own at the end of the bar (anchored to the last button; never set `layoutIndex` or call `MicroMenu:Layout()`, which taints the bar and gets `MicroMenuContainer:SetSize()` blocked in combat, fixed Nov 29, 2026): the Dragonflight `UI-HUD-MicroMenu-AdventureGuide-*` icon atlas exists, and the frame is copied from the neighbour's `Background`/`PushedBackground` (verified Nov 17, 2026).
 - `PlayerModel:SetDisplayInfo` works.
 - Specs: `GetSpecialization` returns a placeholder named after the class (Druid, id 1484), and there's no `GetTalentTabInfo`. Talents live in a modern loadout (`C_ClassTalents.GetActiveConfigID`, `C_Traits`): one tree holding the three classic trees as columns. `AG:LoadoutTrees` counts points per column; `/ag spec` shows it (verified Nov 18, 2026).
 - Install path: `World of Warcraft\_forever_\Interface\AddOns\`.
@@ -63,7 +63,9 @@ All guide data comes from Wowhead's Forever database and guides, through the too
 
 `tools/wowhead/extract.js` (zone pages: loot and NPC IDs) and `extract_npcs.js` (boss pages: spells and models) run in a normal browser on wowhead.com, slowly. **Never automate past Wowhead's human verification.** Fast bursts trip it; the NPC extractor waits 8 seconds per page and saves its progress so it can resume. Outputs: `tools/wowhead/snapshot.json` and `npcs.json` (fetched Nov 16 to 17, 2026). Wing assignments, trash filters, and multi-NPC encounters are explicit tables in `build_wowhead.py`.
 
-## Status (Nov 20, 2026)
+## Status (Nov 29, 2026)
+
+- **v0.9.2**: fixes `ADDON_ACTION_BLOCKED` on `MicroMenuContainer:SetSize()` in combat. The menu bar button no longer joins Blizzard's micro menu layout; it anchors to the end of the bar (not yet tested in game).
 
 - **v0.9.1**: fixes v0.9.0's error on opening the window (two calls to `GetCurrentInstanceKey`, deleted with learning mode, now use `AG:DetectInstance`). New test: every `AG:` method the code calls must exist.
 - **v0.9.0** (released Nov 20, 2026, with Pedometer v1.1.0; opening the window errored, fixed in v0.9.1): learning mode, party sync, `/ag share`, the share page (`worker/`), and the GitHub share pipeline removed (old saved data is cleared by `AG:RetireOldData`; the deployed Cloudflare Worker and its GitHub token still need deleting by hand). Visit counts and the Journey tab moved to the pedometer (its Places page). Options moved into Esc > Options > AddOns, with a button that sets the guide's key (the game's `TOGGLEENCOUNTERJOURNAL` binding). Gear tab: Dungeon filter ("Where I am now" follows you in) ranked for your spec with upgrade notes. The X closes the window in combat (it no longer goes through `HideUIPanel`). Dropdown menus wrap into columns past 20 entries.
