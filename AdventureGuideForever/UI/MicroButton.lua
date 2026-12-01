@@ -203,29 +203,143 @@ local function paint(button)
 	AG.microStyle = "book icon"
 end
 
--- The visible micro menu button furthest to the right (fallback anchor).
-local function rightmostSibling(menu, except)
-	local best, bestRight
+-- The bar's visible buttons at each end: leftmost, rightmost, and topmost.
+local function barEnds(menu, except)
+	local first, last, top
 	for _, child in ipairs({ menu:GetChildren() }) do
 		if child ~= except and child:IsShown() and child:IsObjectType("Button") then
-			local right = child:GetRight()
-			if right and (not bestRight or right > bestRight) then best, bestRight = child, right end
+			local l, r, t = child:GetLeft(), child:GetRight(), child:GetTop()
+			if l and r and t then
+				if not first or l < first:GetLeft() then first = child end
+				if not last or r > last:GetRight() then last = child end
+				if not top or t > top:GetTop() then top = child end
+			end
 		end
 	end
-	return best
+	return first, last, top
 end
 
--- Sit at the end of the bar, anchored to its last button. We never join the bar's own
--- layout (no layoutIndex, no MicroMenu:Layout()): that taints Blizzard's sizing, and when
--- Edit Mode re-lays out the bar in combat, MicroMenuContainer:SetSize() gets blocked
--- (ADDON_ACTION_BLOCKED). Anchoring our frame to theirs only moves ours, so it stays clean.
-local function place(button, menu)
-	local anchor = rightmostSibling(menu, button)
-	button:ClearAllPoints()
-	if anchor then
-		button:SetPoint("LEFT", anchor, "RIGHT", 1, 0)
+-- We never join the bar's own layout (no layoutIndex, no MicroMenu:Layout()): that taints
+-- Blizzard's sizing, and when Edit Mode re-lays out the bar in combat,
+-- MicroMenuContainer:SetSize() gets blocked (ADDON_ACTION_BLOCKED).
+--
+-- Instead, after Blizzard lays the bar out, we re-space its buttons a little tighter so one
+-- more fits in the same span, and put ours right after Collections. That only moves frames
+-- (no Lua fields written on Blizzard's frames, no container resize), so their layout stays
+-- clean. Forever's classic bar has action buttons on the left and bags right after the
+-- last button, so there's no free space beside it: the row has to fit where it already is.
+-- Its buttons overlap (frames ~32 wide, ~27 apart), so spacing comes from the pitch.
+
+local pendingFit -- a re-spacing that waited for combat to end
+
+-- The bar's visible Blizzard buttons, left to right.
+local function rowOf(menu, except)
+	local row = {}
+	for _, child in ipairs({ menu:GetChildren() }) do
+		if child ~= except and child:IsShown() and child:IsObjectType("Button") and child:GetLeft() then
+			row[#row + 1] = child
+		end
+	end
+	table.sort(row, function(a, b) return a:GetLeft() < b:GetLeft() end)
+	return row
+end
+
+-- Spread the row (with ours inserted after Collections) across the bar's current span.
+-- The first button's left and the last button's right stay put, so running this again
+-- without a Blizzard layout in between gives the same result.
+local function fitRow(menu, button, row, at)
+	local first, last = row[1], row[#row]
+	local span = last:GetRight() - first:GetLeft()
+	local width = first:GetWidth()
+	local pitch = (span - width) / #row -- #row + 1 buttons, #row steps
+	local x0 = first:GetLeft() - menu:GetLeft()
+	local slot = 0
+	for i, child in ipairs(row) do
+		child:ClearAllPoints()
+		child:SetPoint("LEFT", menu, "LEFT", x0 + slot * pitch, 0)
+		slot = slot + 1
+		if i == at then
+			button:ClearAllPoints()
+			button:SetPoint("LEFT", menu, "LEFT", x0 + slot * pitch, 0)
+			slot = slot + 1
+		end
+	end
+end
+
+-- Right after Collections. False if that can't be done (no Collections button on the bar,
+-- or the bar isn't laid out yet).
+local function placeInBar(button, menu)
+	local after = CollectionsMicroButton
+	if not (after and after:IsShown() and after:GetParent() == menu and after:GetLeft()) then
+		return false
+	end
+	local row = rowOf(menu, button)
+	local at
+	for i, child in ipairs(row) do
+		if child == after then at = i end
+	end
+	if not at or #row < 2 then return false end
+	AG.microPlace = "after CollectionsMicroButton"
+	if InCombatLockdown() then
+		-- Moving Blizzard's buttons waits for combat to end; until then ours sits on top.
+		button:ClearAllPoints()
+		button:SetPoint("LEFT", after, "RIGHT", 0, 0)
+		pendingFit = function() placeInBar(button, menu) end
 	else
-		button:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -320, 4)
+		fitRow(menu, button, row, at)
+	end
+	return true
+end
+
+-- Returns false when the bar hasn't been laid out yet (no positions to read).
+local function place(button, menu)
+	local first, last, top = barEnds(menu, button)
+	if not first then return false end
+	local vertical = (last:GetRight() - first:GetLeft()) < first:GetWidth() * 1.5
+	if not vertical and placeInBar(button, menu) then return true end
+	-- Fallback: beside the bar, on whichever end has room on screen.
+	local scale = button:GetEffectiveScale() / UIParent:GetEffectiveScale()
+	local screenW = UIParent:GetWidth()
+	local w = button:GetWidth() * scale
+	button:ClearAllPoints()
+	if vertical then
+		button:SetPoint("BOTTOM", top, "TOP", 0, 1)
+		AG.microPlace = "above " .. (top:GetName() or "the top button")
+	elseif first:GetLeft() * scale - w >= 0 then
+		button:SetPoint("RIGHT", first, "LEFT", -1, 0)
+		AG.microPlace = "left of " .. (first:GetName() or "the first button")
+	elseif last:GetRight() * scale + w <= screenW then
+		button:SetPoint("LEFT", last, "RIGHT", 1, 0)
+		AG.microPlace = "right of " .. (last:GetName() or "the last button")
+	else
+		button:SetPoint("BOTTOM", top, "TOP", 0, 1)
+		AG.microPlace = "above " .. (top:GetName() or "the top button")
+	end
+	return true
+end
+
+-- Finish a shift that had to wait for combat to end.
+local events = CreateFrame("Frame")
+local handlers = {
+	PLAYER_REGEN_ENABLED = function()
+		if pendingFit then
+			local fit = pendingFit
+			pendingFit = nil
+			fit()
+		end
+	end,
+}
+for event in pairs(handlers) do events:RegisterEvent(event) end
+events:SetScript("OnEvent", function(_, event, ...) handlers[event](...) end)
+
+-- Place now, or retry shortly if the bar isn't laid out yet (at login it often isn't).
+local function placeSoon(button, menu, tries)
+	if place(button, menu) then return end
+	button:ClearAllPoints()
+	button:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -320, 4)
+	AG.microPlace = "waiting for the menu bar"
+	if (tries or 0) < 10 and C_Timer then
+		C_Timer.After(1, function() placeSoon(button, menu, (tries or 0) + 1) end)
 	end
 end
 
@@ -247,8 +361,50 @@ function AG:CreateMicroButton()
 	button:SetScript("OnLeave", GameTooltip_Hide)
 
 	self.microButton = button
-	place(button, menu)
+	placeSoon(button, menu)
+	-- Follow the bar when Blizzard re-lays it out (Edit Mode, buttons shown or hidden).
+	-- A post-hook runs after Blizzard's code and only moves our frame, so it adds no taint.
+	if menu.Layout then
+		hooksecurefunc(menu, "Layout", function() place(button, menu) end)
+	end
 	self:UpdateMicroButton()
+end
+
+-- Diagnostics for /ag micro: where our button is, what it sits under, and how Blizzard's
+-- own (hidden) Adventure Guide button is set up. Reads only; changes nothing.
+local function where(f)
+	if not f then return "missing" end
+	local l, b = f:GetLeft(), f:GetBottom()
+	local parent = f:GetParent()
+	return string.format("%s at %s,%s size %dx%d, %s, %s level %d, parent %s",
+		f:IsVisible() and "visible" or (f:IsShown() and "shown but parent hidden" or "hidden"),
+		l and string.format("%d", l) or "?", b and string.format("%d", b) or "?",
+		f:GetWidth() or 0, f:GetHeight() or 0, string.format("scale %.2f", f:GetEffectiveScale()),
+		f:GetFrameStrata() or "?", f:GetFrameLevel() or 0,
+		parent and (parent:GetName() or "unnamed") or "none")
+end
+
+function AG:MicroReport()
+	local lines = {}
+	local menu = MicroMenu
+	lines[#lines + 1] = "Our button: " .. where(self.microButton)
+	lines[#lines + 1] = "MicroMenu: " .. where(menu)
+	lines[#lines + 1] = "Character button: " .. where(CharacterMicroButton)
+	lines[#lines + 1] = "Collections button: " .. where(CollectionsMicroButton)
+	if menu then
+		local first, last = barEnds(menu, self.microButton)
+		lines[#lines + 1] = string.format("Bar ends: %s .. %s",
+			first and (first:GetName() or "?") or "none", last and (last:GetName() or "?") or "none")
+	end
+	local ej = EJMicroButton
+	if ej then
+		lines[#lines + 1] = string.format("EJMicroButton: %s, layoutIndex %s, ignoreInLayout %s, enabled %s",
+			where(ej), tostring(ej.layoutIndex), tostring(ej.ignoreInLayout), tostring(ej:IsEnabled()))
+	else
+		lines[#lines + 1] = "EJMicroButton: missing"
+	end
+	lines[#lines + 1] = string.format("Screen width %d.", UIParent:GetWidth() or 0)
+	return lines
 end
 
 -- Pressed while the guide is open, like Blizzard's own micro buttons.

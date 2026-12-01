@@ -252,6 +252,8 @@ local commands = {
 	end,
 	micro = function()
 		AG:Print("Menu bar button art: %s.", tostring(AG.microStyle or "not created (no menu bar found)"))
+		AG:Print("Menu bar button place: %s.", tostring(AG.microPlace or "not placed"))
+		for _, line in ipairs(AG:MicroReport()) do AG:Print("%s", line) end
 	end,
 }
 
