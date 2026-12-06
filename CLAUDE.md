@@ -20,6 +20,7 @@ A World of Warcraft: Forever addon that rebuilds the retail **Adventure Guide** 
 | `AdventureGuideForever/Search.lua` | Search index over dungeons, bosses, items (drops and quest rewards), quests, and abilities. `UI/SearchPage` shows results. |
 | `AdventureGuideForever/Quests.lua` | Quest status (done, in your log) and your faction's quests per instance, for the instance page and the dungeon card. |
 | `AdventureGuideForever/Wishlist.lua` | The wishlist, with drop alerts. |
+| `AdventureGuideForever/LootValue.lua` | Loot value per run (drop chance x price per boss; soulbound at vendor, tradeable at Auctionator Profit Guide's AH value via its `AuctionatorProfitGuideAPI`, else vendor), shown on the instance overview. Also the public `AdventureGuideForeverAPI` (Instances, LootValue, Open) that the Profit Guide's Dungeons view uses. |
 | `AdventureGuideForever/UI/` | `MainFrame` (window, tabs), `InstanceList` (art card grid), `InstanceOverview` (instance page), `InstancePage` (overview + boss list), `BossPage` (bestiary layout), `GearPage` (Gear tab filters and results), `SuggestPage` (Suggested Gear tab), `WishlistPage`, `Options` (a page in Esc > Options > AddOns, with the key that opens the guide), `Briefing` (dungeon card on arrival, boss card on target), `Tooltips` ("Drops from"), `SearchPage` (search box and results), `Document` (shared scrolling layout), `Widgets`. |
 | `AdventureForeverPedometer/` | **A second addon:** Adventure Forever Pedometer, split out of the guide. Distance traveled (by position in the open world, by speed in dungeons, with combat rules), this session vs all time, the step badge by the minimap, places visited (dungeons, raids, zones), and a `/pedometer` window. On first login it imports what the guide counted (`AdventureGuideForeverDB.journey[*]`: distance, and visits with the `instanceNames` the guide adds in `AG:RetireOldData`). **Its own git repo** (https://github.com/ZariasKobold/adventure-forever-pedometer, gitignored here) with its own version, CLAUDE.md, and tests (`python -m unittest discover tests` from that folder). |
 | `AdventureGuideProbe/` | Diagnostic addon (`/agprobe`, `/agprobe art`, `/agprobe maps`, `/agprobe deep`). Not shipped. |
@@ -63,7 +64,9 @@ All guide data comes from Wowhead's Forever database and guides, through the too
 
 `tools/wowhead/extract.js` (zone pages: loot and NPC IDs) and `extract_npcs.js` (boss pages: spells and models) run in a normal browser on wowhead.com, slowly. **Never automate past Wowhead's human verification.** Fast bursts trip it; the NPC extractor waits 8 seconds per page and saves its progress so it can resume. Outputs: `tools/wowhead/snapshot.json` and `npcs.json` (fetched Nov 16 to 17, 2026). Wing assignments, trash filters, and multi-NPC encounters are explicit tables in `build_wowhead.py`.
 
-## Status (Nov 29, 2026)
+## Status (Dec 6, 2026)
+
+- **v0.10.0** (not yet tested in game): loot value per run on each dungeon page, and `AdventureGuideForeverAPI` for Auctionator Profit Guide (a sibling addon in `AuctionatorProfitGuide/`, its own repo), whose Gather tab ranks dungeons by it. Boss loot only (trash isn't in the data); bind type comes from the client (`C_Item.GetItemInfo` bindType 1 = soulbound).
 
 - **v0.9.3**: the menu bar button is back after Collections (v0.9.2 put it off-screen past the bar's end): the row is re-spaced after Blizzard's layout instead of joining it. Verified in game Dec 1, 2026. `/ag micro` reports positions.
 - **v0.9.2**: fixes `ADDON_ACTION_BLOCKED` on `MicroMenuContainer:SetSize()` in combat by leaving Blizzard's micro menu layout, but the button ended up off-screen (fixed in v0.9.3).

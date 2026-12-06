@@ -2,7 +2,7 @@
 ## Title: Adventure Guide |cff66ccffForever|r
 ## Notes: Fallback TOC. The game prefers AdventureGuideForever_Forever.toc.
 ## Author: Draconic Designs
-## Version: 0.9.3
+## Version: 0.10.0
 ## X-License: MIT
 ## SavedVariables: AdventureGuideForeverDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
@@ -58,6 +58,7 @@ Quests.lua
 Search.lua
 Gear.lua
 Suggest.lua
+LootValue.lua
 UI\Widgets.lua
 UI\MicroButton.lua
 UI\Document.lua

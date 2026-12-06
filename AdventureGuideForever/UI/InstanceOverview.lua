@@ -86,6 +86,40 @@ end
 AG.CREDITS = "Sources: levels, bosses, abilities, quests, and loot from Wowhead's WoW Forever "
 	.. "database and dungeon guides (wowhead.com/forever). Guide text is written for this addon."
 
+-- What a run is worth from boss drops (LootValue.lua), with the best bosses and items.
+function AG:RenderLootValue(doc, instKey)
+	local v = self:LootValue(instKey, UI.QueueRefresh)
+	if v.total <= 0 and v.pending == 0 then return end
+	doc:Heading("Loot value per run")
+	local how = v.priced
+		and "Tradeable items at their auction house value (from Auctionator Profit Guide), soulbound items at what a vendor pays."
+		or "At vendor prices. With Auctionator Profit Guide installed, tradeable items count at their auction house value."
+	doc:Paragraph(string.format("About |cffffd100%s|r per full clear from boss drops, on average (each drop's chance times its price). %s Trash drops aren't counted.",
+		self:MoneyText(v.total), how))
+	if v.pending > 0 then
+		doc:Paragraph(string.format("Loading %d items...", v.pending), { color = { 0.6, 0.6, 0.6 } })
+	end
+	for _, b in ipairs(v.bosses) do
+		if b.value > 0 then
+			local parts = {}
+			for i = 1, math.min(3, #b.items) do
+				local it = b.items[i]
+				local name = UI.ItemInfo(it.itemID, UI.QueueRefresh) or ("item " .. it.itemID)
+				parts[#parts + 1] = string.format("%s |cff888888(%s%%, %s%s)|r", name,
+					it.chance >= 10 and string.format("%.0f", it.chance) or string.format("%.1f", it.chance),
+					self:MoneyText(it.each), it.bound and ", soulbound" or (it.where == "ah" and ", AH" or ""))
+			end
+			doc:Row(nil, b.name, table.concat(parts, "\n"), self:MoneyText(b.value), {
+				onClick = function()
+					PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+					AG.view.bossKey = b.key
+					AG:Refresh()
+				end,
+			})
+		end
+	end
+end
+
 function AG:RenderInstanceOverview(instKey)
 	local doc = self.instanceOverview.doc
 	local inst = self:GetInstance(instKey)
@@ -131,6 +165,7 @@ function AG:RenderInstanceOverview(instKey)
 		end
 	end
 
+	self:RenderLootValue(doc, instKey)
 	self:RenderQuestList(doc, instKey)
 
 	if not (guide.lore or guide.route or guide.intro) then

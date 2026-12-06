@@ -11,6 +11,10 @@ Copy the `AdventureGuideForever` folder into `World of Warcraft\_forever_\Interf
 - Tabs: **Suggested Content** (fits your level), **Dungeons**, **Raids**, **Gear**,
   **Suggested Gear**, and **Wishlist**.
 - Each boss has **Overview**, **Abilities**, **Loot**, and **Model** sections.
+- Each dungeon page shows its **loot value per run**: about how much its boss drops are
+  worth on average (drop chance times price), best bosses first. Soulbound items count at
+  their vendor price. With [Auctionator Profit Guide](https://github.com/ZariasKobold/auctionator-profit-guide)
+  installed, tradeable items count at their auction house value; without it, vendor prices.
 - Shift-click loot to link it in chat. Ctrl-click to preview it.
 - **Options** live with other addons' settings, in Esc > Options > AddOns > Adventure Guide
   Forever (the guide's Options button and `/ag options` open them there). They turn each

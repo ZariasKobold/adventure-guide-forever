@@ -5,6 +5,7 @@
 --   AdventureGuideForeverDB                      saved variables
 --   SLASH_ADVENTUREGUIDEFOREVER1/2, SlashCmdList  the /ag command
 --   AdventureGuideForever_OnCompartmentClick      addon compartment entry (TOC)
+--   AdventureGuideForeverAPI                      read-only API for other addons (LootValue.lua)
 --   ToggleEncounterJournal                        only if Blizzard's is missing
 --   AdventureGuideForeverFrame, ...ToggleButton,  named frames (Escape-to-close, bindings)
 --   ...ShareFrame, ...SearchBox

@@ -225,7 +225,7 @@ class ForeverRulesTests(unittest.TestCase):
 
     # Globals the addon may create when its files load; see the list at the top of Core.lua.
     ALLOWED_GLOBALS = {"SLASH_ADVENTUREGUIDEFOREVER1", "SLASH_ADVENTUREGUIDEFOREVER2",
-                       "AdventureGuideForever_OnCompartmentClick"}
+                       "AdventureGuideForever_OnCompartmentClick", "AdventureGuideForeverAPI"}
     FORBIDDEN = re.compile(r"\b(require|dofile|loadfile|io\.\w+|os\.\w+|setfenv|getfenv)\s*\(")
 
     def test_only_intended_globals(self):
@@ -668,6 +668,35 @@ class ItemDataTests(unittest.TestCase):
         self.assertEqual(ag.ScoreItem(ag, item, lua.table_from(weights)), 10)
         holy = ag.GetSpec(ag, 5, "holy").w
         self.assertEqual(ag.ScoreItem(ag, item, holy), 0)
+
+    def test_loot_value(self):
+        lua, ag = load_built()
+        # Every item: loaded, 10s vendor price; item 999 is soulbound, the rest bind on equip.
+        lua.execute("""
+            C_Item = C_Item or {}
+            C_Item.GetItemInfo = function(id)
+                return "Item " .. id, nil, 2, 20, 15, "", "", 1, "", 0, 1000, 4, 0, id == 999 and 1 or 2
+            end
+            AuctionatorProfitGuideAPI = nil""")
+        guide = ag.Guides.deadmines
+        boss = guide.bosses[1]
+        boss.loot = lua.eval("{ { itemID = 998, dropChance = 50 }, { itemID = 999, dropChance = 20 }, { itemID = 997 } }")
+        v = to_py(ag.LootValue(ag, "deadmines"))
+        first = next(b for b in v["bosses"] if b["key"] == boss.key)
+        self.assertAlmostEqual(first["value"], 1000 * 0.5 + 1000 * 0.2)  # vendor prices
+        self.assertFalse(v["priced"])
+        self.assertGreaterEqual(v["unknownChance"], 1)
+        # With Profit Guide installed: tradeable items at its value, soulbound still vendor.
+        lua.execute("AuctionatorProfitGuideAPI = { ItemValue = function(id) return 5000, 'ah' end }")
+        v = to_py(ag.LootValue(ag, "deadmines"))
+        first = next(b for b in v["bosses"] if b["key"] == boss.key)
+        self.assertAlmostEqual(first["value"], 5000 * 0.5 + 1000 * 0.2)
+        self.assertTrue(v["priced"])
+        self.assertEqual(ag.MoneyText(ag, 123456), "12g 34s")
+        api = lua.globals().AdventureGuideForeverAPI
+        self.assertEqual(to_py(api.Instances())[0]["key"], to_py(ag.Instances)[0]["key"])
+        self.assertTrue(api.LootValue("deadmines")["priced"])
+        self.assertIsNone(api.LootValue("nope"))
 
     def test_compare_to_equipped(self):
         lua, ag = load_built()
