@@ -44,7 +44,8 @@ AG.SPECS = {
 		{ key = "demonology", name = "Demonology", w = with(W.caster, { shadowSp = 0.8, sta = 0.45 }) },
 		{ key = "destruction", name = "Destruction", w = with(W.caster, { shadowSp = 0.7, fireSp = 0.7 }) } },
 	[11] = { { key = "balance", name = "Balance", w = with(W.caster, { natureSp = 0.7, arcaneSp = 0.7 }) },
-		{ key = "feral", name = "Feral", w = with(W.agiMelee, { feral = 0.5, str = 0.6 }) },
+		-- Cat form hits with its claws, not the weapon: only the weapon's stats count.
+		{ key = "feral", name = "Feral", w = with(W.agiMelee, { feral = 0.5, str = 0.6, dps = 0 }) },
 		{ key = "guardian", name = "Guardian", w = W.bear },
 		{ key = "restoration", name = "Restoration", w = W.healer } },
 }
@@ -301,6 +302,57 @@ function AG:ScoreItem(item, weights)
 	return score
 end
 
+-- How much of an item's stat budget suits a spec, from 0 to 1: the share of its role stats
+-- that the spec weights at USEFUL_WEIGHT or more. Role stats are the ones some spec weights
+-- that much (Strength, Intellect, Spirit, Hit, Defense...); Stamina, resistances, block value
+-- and bonus armor are left out. "+X damage and healing" (listed as both sp and heal) counts
+-- once. nil when the item has no role stats.
+-- Items under MIN_FIT are mostly stats for another role (a Feral druid's Intellect robe, or
+-- Spirit and Hit gloves): never suggested, and sorted last on the Gear tab.
+local USEFUL_WEIGHT = 0.4
+AG.MIN_FIT = 0.5
+local NOT_STATS = { sta = true, dps = true, rangedDps = true, armor = true }
+
+local roleStats
+local function isRoleStat(stat)
+	if not roleStats then
+		roleStats = {}
+		for _, specs in pairs(AG.SPECS) do
+			for _, spec in ipairs(specs) do
+				for k, w in pairs(spec.w) do
+					if w >= USEFUL_WEIGHT and not NOT_STATS[k] then roleStats[k] = true end
+				end
+			end
+		end
+	end
+	return roleStats[stat]
+end
+
+function AG:ItemFit(item, weights)
+	local stats = item.stats or {}
+	local merged = type(stats.sp) == "number" and type(stats.heal) == "number"
+	local total, useful = 0, 0
+	for stat, value in pairs(stats) do
+		if isRoleStat(stat) and not (merged and stat == "heal") and type(value) == "number" and value > 0 then
+			local w = weights[stat] or 0
+			if merged and stat == "sp" then
+				value = math.max(value, stats.heal)
+				w = math.max(w, weights.heal or 0)
+			end
+			total = total + value
+			if w >= USEFUL_WEIGHT then useful = useful + value end
+		end
+	end
+	if total == 0 then return nil end
+	return useful / total
+end
+
+-- True when most of an item's stats are for another role.
+function AG:OffRole(item, weights)
+	local fit = weights and self:ItemFit(item, weights)
+	return fit ~= nil and fit < self.MIN_FIT
+end
+
 -- The slots a set fills, and how many picks each gets (two rings, two trinkets).
 AG.PLAN_SLOTS = {
 	{ key = "head", count = 1, equip = { 1 } }, { key = "neck", count = 1, equip = { 2 } },
@@ -320,11 +372,14 @@ function AG:SuggestGear(classID, specKey, level, opts)
 	opts = opts or {}
 	local spec = self:GetSpec(classID, specKey)
 	local weights = spec and spec.w or W.strMelee
+	local material = self:PreferredArmor(classID, level)
 	local out = {}
 	for _, plan in ipairs(self.PLAN_SLOTS) do
 		local candidates = {}
 		for _, g in ipairs(self:FilterGear({ slot = plan.key, maxLevel = level, usable = true, classID = classID, level = level })) do
-			local sources = self:ItemSources(g.itemID)
+			-- Only your class's own material: a Druid can wear cloth but would rather wear leather.
+			local fits = not (material and self:IsBodyArmor(g.item)) or self:GearType(g.item).key == material
+			local sources = fits and self:ItemSources(g.itemID) or {}
 			local keep = {}
 			for _, s in ipairs(sources) do
 				if (opts.quests ~= false or not s.questID) and (not opts.instance or s.instKey == opts.instance) then
@@ -333,7 +388,7 @@ function AG:SuggestGear(classID, specKey, level, opts)
 			end
 			if #keep > 0 then
 				local score = self:ScoreItem(g.item, weights)
-				if score > 0 then
+				if score > 0 and not self:OffRole(g.item, weights) then
 					candidates[#candidates + 1] = { itemID = g.itemID, name = g.name, quality = g.quality,
 						item = g.item, score = score, source = keep[1] }
 				end
@@ -357,7 +412,9 @@ end
 -- The weights as text, biggest first: "Strength x1, Hit x0.9, ...".
 function AG:WeightLine(weights)
 	local parts = {}
-	for stat, w in pairs(weights) do parts[#parts + 1] = { stat = stat, w = w } end
+	for stat, w in pairs(weights) do
+		if w ~= 0 then parts[#parts + 1] = { stat = stat, w = w } end
+	end
 	table.sort(parts, function(a, b)
 		if a.w ~= b.w then return a.w > b.w end
 		return a.stat < b.stat

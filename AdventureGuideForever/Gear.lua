@@ -128,6 +128,25 @@ function AG:CanUse(item, classID, level)
 	return true
 end
 
+-- The heaviest armor a class wears at a level ("leather" for a Druid, "mail" for a level 40
+-- Hunter): the material Suggested Gear sticks to.
+local ARMOR_ORDER = { "plate", "mail", "leather", "cloth" }
+function AG:PreferredArmor(classID, level)
+	local wears = ARMOR_BY_CLASS[classID]
+	if not wears then return nil end
+	for _, key in ipairs(ARMOR_ORDER) do
+		if wears[key] and (level or 60) >= wears[key] then return key end
+	end
+end
+
+-- Is this cloth, leather, mail or plate worn on the body? Cloaks are cloth for everyone, so
+-- they don't count; nor do shields, relics, rings, or weapons.
+local MATERIALS = { cloth = true, leather = true, mail = true, plate = true }
+function AG:IsBodyArmor(item)
+	local t = self:GearType(item)
+	return item.class == ARMOR and t ~= nil and MATERIALS[t.key] == true and item.slot ~= 16
+end
+
 -- Every guide item with known stats: { itemID, name, quality, item, sources }.
 local gear
 function AG:ResetGear()
@@ -177,8 +196,10 @@ end
 
 -- Filter: { slot, type, stat, minLevel, maxLevel, minQuality, usable, classID, level,
 -- instance, faction, weights }. instance keeps only what drops (or is a quest reward) there,
--- and sets each result's source to that place. weights scores each result for a spec.
--- Results are sorted by the chosen stat (highest first), then score, then item level.
+-- and sets each result's source to that place. weights scores each result for a spec and
+-- marks items that are mostly stats for another role (offRole).
+-- Results are sorted by the chosen stat (highest first), then off-role last, then score,
+-- then item level.
 function AG:FilterGear(f)
 	f = f or {}
 	local slot = f.slot and slotDef(f.slot)
@@ -202,12 +223,14 @@ function AG:FilterGear(f)
 		if ok then
 			g.statValue = f.stat and item.stats and item.stats[f.stat] or nil
 			g.score = f.weights and self:ScoreItem(item, f.weights) or nil
+			g.offRole = f.weights and self:OffRole(item, f.weights) or nil
 			g.source = source
 			out[#out + 1] = g
 		end
 	end
 	table.sort(out, function(a, b)
 		if (a.statValue or 0) ~= (b.statValue or 0) then return (a.statValue or 0) > (b.statValue or 0) end
+		if (a.offRole or false) ~= (b.offRole or false) then return not a.offRole end
 		if (a.score or 0) ~= (b.score or 0) then return (a.score or 0) > (b.score or 0) end
 		if (a.item.itemLevel or 0) ~= (b.item.itemLevel or 0) then return (a.item.itemLevel or 0) > (b.item.itemLevel or 0) end
 		return (a.name or "") < (b.name or "")

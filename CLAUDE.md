@@ -64,11 +64,13 @@ All guide data comes from Wowhead's Forever database and guides, through the too
 
 `tools/wowhead/extract.js` (zone pages: loot and NPC IDs) and `extract_npcs.js` (boss pages: spells and models) run in a normal browser on wowhead.com, slowly. **Never automate past Wowhead's human verification.** Fast bursts trip it; the NPC extractor waits 8 seconds per page and saves its progress so it can resume. Outputs: `tools/wowhead/snapshot.json` and `npcs.json` (fetched Nov 16 to 17, 2026). Wing assignments, trash filters, and multi-NPC encounters are explicit tables in `build_wowhead.py`.
 
-## Status (Dec 6, 2026)
+## Status (Dec 7, 2026)
+
+- **v0.10.3** (released Dec 7, 2026; first release since v0.9.3, so it ships 0.10.0 to 0.10.2 too): Suggested Gear sticks to the class's own armor material (`AG:PreferredArmor`, `AG:IsBodyArmor`; cloaks exempt) and skips off-role items (`AG:ItemFit` / `AG:OffRole`: under half of the item's role stats weighted 0.4+ by the spec; Stamina, resistances, block value, bonus armor neutral; sp+heal counts once). The Gear tab keeps off-role items but sorts them last as "Not for <spec>". Feral ignores weapon DPS. `build_items.py` kept dropping subclass 0 (one-hand axes), so 18 axes had no type and passed the class check; fixed and rebuilt. Spot-checked in game Dec 7, 2026 (Feral: Drowned City, Razorfen Kraul, SM Cathedral), which also confirms v0.10.1's Dungeon menu works.
 
 - **v0.10.2** (not yet tested in game): loot for City of Dalaran, Krol'dok Stronghold, and The Shaper's Terrace, so their pages show loot value per run; the loot value section now explains when a dungeon has no data.
 
-- **v0.10.1** (not yet tested in game): Suggested Gear tab has a Dungeon menu (shared with the Gear tab, `AG.InstanceOptions`) that narrows every pick to one dungeon, "Where I am now" included (`plan.instance`, `SuggestGear` opts.instance).
+- **v0.10.1** (Dungeon menu verified in game Dec 7, 2026): Suggested Gear tab has a Dungeon menu (shared with the Gear tab, `AG.InstanceOptions`) that narrows every pick to one dungeon, "Where I am now" included (`plan.instance`, `SuggestGear` opts.instance).
 - **v0.10.0** (not yet tested in game): loot value per run on each dungeon page, and `AdventureGuideForeverAPI` for Auctionator Profit Guide (a sibling addon in `AuctionatorProfitGuide/`, its own repo), whose Gather tab ranks dungeons by it. Boss loot only (trash isn't in the data); bind type comes from the client (`C_Item.GetItemInfo` bindType 1 = soulbound).
 
 - **v0.9.3**: the menu bar button is back after Collections (v0.9.2 put it off-screen past the bar's end): the row is re-spaced after Blizzard's layout instead of joining it. Verified in game Dec 1, 2026. `/ag micro` reports positions.

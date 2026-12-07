@@ -100,7 +100,7 @@ def item_record(item_id: int, raw: dict) -> dict:
     stats: dict[str, float] = {}
     for key, value in raw.items():
         if key in META:
-            if value not in (None, 0, ""):
+            if value not in (None, "") and (value != 0 or key == "subclass"):  # subclass 0 = one-hand axe
                 rec[META[key]] = value
         elif key in STATS and isinstance(value, (int, float)) and value:
             name = STATS[key]

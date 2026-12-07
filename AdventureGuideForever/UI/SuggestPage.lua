@@ -154,9 +154,11 @@ function AG:RenderPlan(doc)
 	local plan, weights = self:SuggestGear(classID, specKey, level,
 		{ quests = settings().quests, faction = self:PlayerFaction(), instance = instKey })
 
-	doc:Paragraph(string.format("Best %s gear for a level %d %s %s: boss drops%s you can use at that level.",
+	local material = self:PreferredArmor(classID, level)
+	doc:Paragraph(string.format("Best %s gear for a level %d %s %s: boss drops%s you can use at that level%s.",
 		inst and inst.name or "dungeon", level, spec and spec.name or "", self.CLASS_NAMES[classID] or "",
-		settings().quests and " and quest rewards" or ""), { font = "GameFontNormal", color = { 1, 1, 1 } })
+		settings().quests and " and quest rewards" or "",
+		material and (", " .. material .. " armor only") or ""), { font = "GameFontNormal", color = { 1, 1, 1 } })
 	doc:Paragraph("Scored by: " .. self:WeightLine(weights) .. ". These are simple suggestions, not the last word.",
 		{ font = "GameFontHighlightSmall", color = { 0.6, 0.6, 0.6 } })
 

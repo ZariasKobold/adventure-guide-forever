@@ -232,7 +232,9 @@ function AG:RenderGear(doc)
 		local req = item.reqLevel or 1
 		local note = string.format("|cff%sLevel %d|r", (level and req > level) and "ff4040" or "ffd100", req)
 		local slots = weights and self:EquipSlotsFor(item)
-		if slots and (g.score or 0) > 0 then
+		if g.offRole then
+			note = "|cff888888Not for " .. (spec and spec.name or "your spec") .. "|r\n" .. note
+		elseif slots and (g.score or 0) > 0 then
 			note = self.UpgradeNote(self:CompareToEquipped(g, slots, weights)) .. "\n" .. note
 		end
 		doc:Row(C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(g.itemID) or UI.UNKNOWN_ICON,

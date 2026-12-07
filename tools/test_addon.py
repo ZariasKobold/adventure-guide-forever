@@ -668,6 +668,47 @@ class ItemDataTests(unittest.TestCase):
         self.assertEqual(ag.ScoreItem(ag, item, lua.table_from(weights)), 10)
         holy = ag.GetSpec(ag, 5, "holy").w
         self.assertEqual(ag.ScoreItem(ag, item, holy), 0)
+        # A caster robe is no pick for a Feral druid, even though its Stamina scores.
+        feral = ag.GetSpec(ag, 11, "feral").w
+        robe = lua.eval("{ stats = { sta = 15, int = 11, mp5 = 4 } }")
+        self.assertGreater(ag.ScoreItem(ag, robe, feral), 0)
+        self.assertEqual(ag.ItemFit(ag, robe, feral), 0)
+        gloves = lua.eval("{ stats = { spi = 11, hit = 10, sta = 4 } }")      # mostly Spirit: dropped
+        self.assertTrue(ag.OffRole(ag, gloves, feral))
+        legs = lua.eval("{ stats = { agi = 15, spi = 9, sta = 11 } }")         # mostly Agility: kept
+        self.assertFalse(ag.OffRole(ag, legs, feral))
+        self.assertIsNone(ag.ItemFit(ag, lua.eval("{ stats = { sta = 7 } }"), feral))
+        # Armor sticks to the class's own material: leather for Druids, mail for Hunters from 40.
+        self.assertEqual(ag.PreferredArmor(ag, 11, 36), "leather")
+        self.assertEqual(ag.PreferredArmor(ag, 3, 39), "leather")
+        self.assertEqual(ag.PreferredArmor(ag, 3, 40), "mail")
+        self.assertEqual(ag.PreferredArmor(ag, 1, 20), "mail")
+        self.assertEqual(ag.PreferredArmor(ag, 8, 60), "cloth")
+        for cid, lvl in ((11, 36), (3, 45), (1, 50), (5, 30)):
+            want = ag.PreferredArmor(ag, cid, lvl)
+            cloaks = 0
+            for _, slot in ag.SuggestGear(ag, cid, ag.SPECS[cid][1].key, lvl)[0].items():
+                for _, pick in slot.picks.items():
+                    if ag.IsBodyArmor(ag, pick.item):
+                        self.assertEqual(ag.GearType(ag, pick.item).key, want, (cid, pick.name))
+                    if slot.slot == "back": cloaks += 1
+            self.assertEqual(cloaks, 1)                                         # cloaks stay, for everyone
+        # No suggested pick is mostly stats for another role.
+        for spec in ("feral", "balance", "guardian"):
+            w = ag.GetSpec(ag, 11, spec).w
+            picks = 0
+            for _, slot in ag.SuggestGear(ag, 11, spec, 40)[0].items():
+                for _, pick in slot.picks.items():
+                    picks += 1
+                    fit = ag.ItemFit(ag, pick.item, w)
+                    self.assertTrue(fit is None or fit >= ag.MIN_FIT, (spec, pick.name, fit))
+            self.assertGreater(picks, 0)
+        # The Gear tab keeps off-role items but sorts them last.
+        lua.globals().agf_feral = feral
+        ranked = ag.FilterGear(ag, lua.eval("{ slot = 'hands', usable = true, classID = 11, level = 40, weights = agf_feral }"))
+        flags = [bool(g.offRole) for _, g in ranked.items()]
+        self.assertIn(True, flags)
+        self.assertEqual(flags, sorted(flags))                                 # all off-role after the rest
 
     def test_loot_value(self):
         lua, ag = load_built()
@@ -812,8 +853,11 @@ class ItemDataTests(unittest.TestCase):
         self.assertTrue(here)
         self.assertTrue(all(g["source"]["instKey"] == "deadmines" for g in here))
         self.assertTrue(all(g["source"].get("side") in (None, "Horde") for g in here))   # no Alliance quests
-        scores = [g["score"] for g in here]
-        self.assertEqual(scores, sorted(scores, reverse=True))                              # best for Fury first
+        fits = [bool(g.get("offRole")) for g in here]
+        self.assertEqual(fits, sorted(fits))                                               # off-role items last
+        for off in (False, True):                                                          # best for Fury first
+            scores = [g["score"] for g in here if bool(g.get("offRole")) == off]
+            self.assertEqual(scores, sorted(scores, reverse=True))
         everywhere = f(usable=True, classID=1, level=20)
         self.assertLess(len(here), len(everywhere))
 
