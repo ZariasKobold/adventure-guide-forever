@@ -39,6 +39,7 @@ ZONE_TO_INSTANCE = {
     722: "razorfendowns", 1337: "uldaman", 1176: "zulfarrak", 16620: "alcaz",
     2100: "maraudon", 1477: "sunkentemple", 1584: "brd", 16554: "blackmaw",
     2057: "scholomance", 2017: "stratholme",
+    16544: "dalaran", 16842: "kroldok", 16667: "shaperterrace",
 }
 
 # Zones Wowhead files as one zone but the guide splits into wings: NPC ID -> instance key.
@@ -68,7 +69,7 @@ WINGS = {
 }
 
 # Drop sources that are trash or event adds, not bosses.
-TRASH = {4301, 5259, 5708, 8920, 10318, 10391, 10422, 10426, 10469, 10499, 11459, 14308}
+TRASH = {261752, 4301, 5259, 5708, 8920, 10318, 10391, 10422, 10426, 10469, 10499, 11459, 14308}
 
 # NPCs that make up one encounter: member NPC ID -> (lead NPC ID, encounter name).
 ENCOUNTER_GROUPS = {
@@ -89,6 +90,7 @@ OPTIONAL = {
     10509, 10899, 16042, 16080, 10393, 10809, 10558, 11143, 11032, 11058, 11120, 11121,
     14516, 16118, 11467, 14349, 14506, 16097, 255699, 260468, 264172, 264177, 269104,
     269111, 250034,
+    246664, 258102, 262716,  # Fragmented Sentry, Twilight Outrider, Kroog (Dec 2026)
 }
 
 # ---------------------------------------------------------------------------

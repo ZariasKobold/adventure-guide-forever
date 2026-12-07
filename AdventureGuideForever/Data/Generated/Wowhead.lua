@@ -1,7 +1,7 @@
 -- GENERATED FILE. Do not edit by hand.
 -- Built by tools/build_wowhead.py from tools/wowhead/snapshot.json and npcs.json
--- Loot and NPC IDs: https://www.wowhead.com/forever (zone pages, 'drops' listview), fetched 2026-11-16.
--- Abilities and models: https://www.wowhead.com/forever (NPC pages: 'abilities' listview and model display ID), fetched 2026-11-17.
+-- Loot and NPC IDs: https://www.wowhead.com/forever (zone pages, 'drops' listview), fetched 2026-11-16 (City of Dalaran, Krol'dok Stronghold, The Shaper's Terrace: 2026-12-06).
+-- Abilities and models: https://www.wowhead.com/forever (NPC pages: 'abilities' listview and model display ID), fetched 2026-11-17 (new dungeon bosses: 2026-12-06).
 -- Hand-written guide text lives in Data/Content.
 
 local _, AG = ...
@@ -721,6 +721,149 @@ AG:RegisterGenerated("brd", {
 				{ name = "Second Wind", itemID = 11819, quality = 3, slot = "Trinket", dropChance = 24.0 },
 				{ name = "Golem Heart", itemID = 273127, quality = 2, slot = "Miscellaneous", dropChance = 89.2 },
 				{ name = "Blueprint: Master Forge", itemID = 273113, quality = 2, slot = "Recipe", dropChance = 6.4 },
+			},
+		},
+	},
+})
+
+AG:RegisterGenerated("dalaran", {
+	bosses = {
+		{
+			npcID = 247126,
+			name = "Atrexis the Grave Knight",
+			displayID = 145787,
+			abilities = {
+				{ name = "Thrash", spellID = 3391 },
+				{ name = "Disarm", spellID = 6713 },
+				{ name = "Strike", spellID = 12057 },
+				{ name = "Unholy Frenzy", spellID = 1303264 },
+				{ name = "Raise Dead", spellID = 1303266 },
+			},
+			loot = {
+				{ name = "Bonebinder's Signet", itemID = 273032, quality = 3, slot = "Finger", dropChance = 35.3 },
+				{ name = "Gravespike Repeater", itemID = 273033, quality = 3, slot = "Crossbow", dropChance = 29.8 },
+				{ name = "Graveweave Bindings", itemID = 273036, quality = 3, slot = "Cloth Wrist", dropChance = 35.0 },
+			},
+		},
+		{
+			npcID = 245999,
+			name = "Arcane Anomaly",
+			displayID = 129891,
+			abilities = {
+				{ name = "Arcane Bolt", spellID = 1240682 },
+				{ name = "Focal Blast", spellID = 1241501 },
+				{ name = "Reflection Field", spellID = 1303458 },
+			},
+			loot = {
+				{ name = "Ephemeral Grips", itemID = 273034, quality = 3, slot = "Cloth Hands", dropChance = 34.0 },
+				{ name = "Mana-Warped Chain Shirt", itemID = 273035, quality = 3, slot = "Mail Chest", dropChance = 33.1 },
+				{ name = "Runemender's Seal", itemID = 273031, quality = 3, slot = "Finger", dropChance = 33.0 },
+			},
+		},
+		{
+			npcID = 246016,
+			name = "Arcanic Enigma",
+			displayID = 129900,
+			abilities = {
+				{ name = "Silence", spellID = 8988 },
+				{ name = "Manamorph", spellID = 1240869 },
+				{ name = "Summon Manaling", spellID = 1304455 },
+			},
+			loot = {
+				{ name = "Drape of Shifting Energy", itemID = 273045, quality = 3, slot = "Back", dropChance = 35.8 },
+				{ name = "Violet Sorcerer's Robes", itemID = 273044, quality = 3, slot = "Cloth Chest", dropChance = 33.5 },
+				{ name = "Wand of Mana Concentration", itemID = 273043, quality = 3, slot = "Wand", dropChance = 30.7 },
+			},
+		},
+		{
+			npcID = 246664,
+			name = "Fragmented Sentry",
+			displayID = 130102,
+			optional = true,
+			abilities = {
+				{ name = "Thrash", spellID = 3391 },
+				{ name = "Arcing Smash", spellID = 8374 },
+			},
+			loot = {
+				{ name = "Construct's Grips", itemID = 286992, quality = 3, slot = "Mail Hands", dropChance = 3.2 },
+			},
+		},
+		{
+			npcID = 247032,
+			name = "Lyn the Ignored",
+			displayID = 130235,
+			abilities = {
+				{ name = "Shadow Bolt Volley", spellID = 17228 },
+				{ name = "Raise Dead", spellID = 1303266 },
+				{ name = "Curse of Thorns", spellID = 1304473 },
+			},
+			loot = {
+				{ name = "Bonepile Gaze", itemID = 273055, quality = 3, slot = "Shield", dropChance = 30.5 },
+				{ name = "Cartilage Shapers", itemID = 273054, quality = 3, slot = "Leather Hands", dropChance = 32.2 },
+				{ name = "Tendonscraper Dagger", itemID = 273053, quality = 3, slot = "Main Hand Dagger", dropChance = 37.3 },
+			},
+		},
+		{
+			npcID = 246008,
+			name = "Mana Devourer",
+			displayID = 129895,
+			abilities = {
+				{ name = "Drain Vitality", spellID = 1240738 },
+				{ name = "Debilitate", spellID = 1240750 },
+			},
+			loot = {
+				{ name = "Manascale Treads", itemID = 273042, quality = 3, slot = "Mail Feet", dropChance = 33.1 },
+				{ name = "Slitherwrap Girdle", itemID = 273041, quality = 3, slot = "Leather Waist", dropChance = 33.6 },
+				{ name = "Spine of the Devourer", itemID = 273040, quality = 3, slot = "Staff", dropChance = 33.3 },
+			},
+		},
+		{
+			npcID = 246017,
+			name = "Unstable Sentinel",
+			displayID = 129954,
+			abilities = {
+				{ name = "Arcing Smash", spellID = 16169 },
+				{ name = "Arcane Explosion", spellID = 1241325 },
+				{ name = "Malfunction", spellID = 1241329 },
+			},
+			loot = {
+				{ name = "Guardian's Dualblade", itemID = 273046, quality = 3, slot = "Two-Hand Axe", dropChance = 34.5 },
+				{ name = "Refractory Scaleguards", itemID = 273048, quality = 3, slot = "Mail Legs", dropChance = 31.5 },
+				{ name = "Unstable Crystalline Shoulderpads", itemID = 273047, quality = 3, slot = "Leather Shoulder", dropChance = 32.1 },
+				{ name = "Blueprint: Spinning Wheel", itemID = 273099, quality = 2, slot = "Recipe", dropChance = 7.2 },
+			},
+		},
+		{
+			npcID = 246003,
+			name = "Fel Ancient",
+			displayID = 129894,
+			abilities = {
+				{ name = "Trample", spellID = 1240687 },
+				{ name = "Entangle", spellID = 1240688 },
+				{ name = "Fel Timbers", spellID = 1240692 },
+			},
+			loot = {
+				{ name = "Blightleaf Rope", itemID = 273039, quality = 3, slot = "Cloth Waist", dropChance = 31.3 },
+				{ name = "Felbough Arm", itemID = 273037, quality = 3, slot = "Polearm", dropChance = 34.4 },
+				{ name = "Garb of Fallen Felbark", itemID = 273038, quality = 3, slot = "Leather Chest", dropChance = 34.3 },
+			},
+		},
+		{
+			npcID = 246020,
+			name = "Shade of the Archmage",
+			displayID = 130061,
+			abilities = {
+				{ name = "Arcane Bolt", spellID = 1241506 },
+				{ name = "Bounding Mana", spellID = 1241515 },
+				{ name = "Slow", spellID = 1303350 },
+				{ name = "Mass Polymorph", spellID = 1303598 },
+				{ name = "Evocation", spellID = 1303599 },
+				{ name = "Arcane Explosion", spellID = 1304398 },
+			},
+			loot = {
+				{ name = "Archmagister's Faceted Pendant", itemID = 273049, quality = 3, slot = "Neck", dropChance = 33.4 },
+				{ name = "Ponderous Orb", itemID = 273052, quality = 3, slot = "Held In Off-hand", dropChance = 31.1 },
+				{ name = "Violet Sorcerer's Mantle", itemID = 273051, quality = 3, slot = "Cloth Shoulder", dropChance = 30.4 },
 			},
 		},
 	},
@@ -1567,6 +1710,124 @@ AG:RegisterGenerated("hallofthanes", {
 				{ name = "Golemguard Chest", itemID = 271098, quality = 3, slot = "Mail Chest", dropChance = 31.9 },
 				{ name = "Golemheart Stave", itemID = 270228, quality = 3, slot = "Staff", dropChance = 34.9 },
 				{ name = "Treads of the Protector Golem", itemID = 270229, quality = 3, slot = "Mail Feet", dropChance = 33.2 },
+			},
+		},
+	},
+})
+
+AG:RegisterGenerated("kroldok", {
+	bosses = {
+		{
+			npcID = 262716,
+			name = "Kroog",
+			displayID = 17273,
+			optional = true,
+			abilities = {
+				{ name = "Strike", spellID = 12057 },
+				{ name = "Cleave", spellID = 15663 },
+			},
+			loot = {
+				{ name = "Black Horn Necklace", itemID = 279863, quality = 3, slot = "Neck", dropChance = 50.2 },
+				{ name = "Kroog's Backscratcher", itemID = 279857, quality = 3, slot = "One-Hand Dagger", dropChance = 49.3 },
+			},
+		},
+		{
+			npcID = 258966,
+			name = "Slavecrusher Grox",
+			displayID = 141217,
+			abilities = {
+				{ name = "Knockdown", spellID = 11428 },
+				{ name = "Bloodlust", spellID = 21049 },
+				{ name = "Force Compliance", spellID = 1280085 },
+			},
+			loot = {
+				{ name = "Chain of Binding", itemID = 274997, quality = 3, slot = "Mail Waist", dropChance = 33.0 },
+				{ name = "Resistance Breaker Spaulder", itemID = 274996, quality = 3, slot = "Mail Shoulder", dropChance = 30.9 },
+				{ name = "Slavecrusher Scepter", itemID = 274995, quality = 3, slot = "One-Hand Mace", dropChance = 35.4 },
+				{ name = "Blueprint: Expert Campfire", itemID = 273101, quality = 2, slot = "Recipe", dropChance = 4.3 },
+			},
+		},
+		{
+			npcID = 258102,
+			name = "Twilight Outrider",
+			displayID = 139813,
+			optional = true,
+			abilities = {
+				{ name = "Hooked Net", spellID = 14030 },
+				{ name = "Multi-Shot", spellID = 14443 },
+			},
+			loot = {
+				{ name = "Outrider's Gloves", itemID = 287010, quality = 3, slot = "Leather Hands", dropChance = 4.4 },
+			},
+		},
+		{
+			npcID = 264773,
+			name = "Bossman Toof",
+			loot = {
+				{ name = "Band of Bossman", itemID = 286428, quality = 3, slot = "Finger" },
+				{ name = "Big-Belly Belt", itemID = 286429, quality = 3, slot = "Cloth Waist" },
+				{ name = "Toofbreaker", itemID = 286430, quality = 3, slot = "One-Hand Mace" },
+			},
+		},
+		{
+			npcID = 258972,
+			name = "Twilight Commander Zarmok",
+			displayID = 141219,
+			abilities = {
+				{ name = "Enrage", spellID = 8599 },
+				{ name = "Strike", spellID = 12057 },
+				{ name = "Rending Whirl", spellID = 1280011 },
+			},
+			loot = {
+				{ name = "Shadecaster's Leggings", itemID = 274999, quality = 3, slot = "Cloth Legs", dropChance = 32.1 },
+				{ name = "Shadowlight Athame", itemID = 274998, quality = 3, slot = "Main Hand Dagger", dropChance = 32.9 },
+				{ name = "Zarmok's Plated Signet", itemID = 275000, quality = 3, slot = "Finger", dropChance = 33.6 },
+			},
+		},
+		{
+			npcID = 259281,
+			name = "War Handler Ashka",
+			displayID = 141443,
+			abilities = {
+				{ name = "Battle Shout", spellID = 9128 },
+				{ name = "Strike", spellID = 12057 },
+				{ name = "Command: Kill!", spellID = 1282076 },
+			},
+			loot = {
+				{ name = "Bloodied Gutslicer", itemID = 275001, quality = 3, slot = "Two-Hand Sword", dropChance = 34.6 },
+				{ name = "War Handler's Gaze", itemID = 275002, quality = 3, slot = "Leather Head", dropChance = 35.1 },
+				{ name = "Worgbinder's Treads", itemID = 275003, quality = 3, slot = "Plate Feet", dropChance = 30.3 },
+			},
+		},
+		{
+			npcID = 258964,
+			name = "Nar'gurk",
+			displayID = 141215,
+			abilities = {
+				{ name = "Convert", spellID = 1280259 },
+				{ name = "Shadow Bolt Volley", spellID = 1280356 },
+			},
+			loot = {
+				{ name = "Chain of the Corruptor", itemID = 275004, quality = 3, slot = "Neck", dropChance = 34.5 },
+				{ name = "Krol'dok Warplate Chest", itemID = 275005, quality = 3, slot = "Plate Chest", dropChance = 26.8 },
+				{ name = "Krol'dok Warplate Helmet", itemID = 275006, quality = 3, slot = "Plate Head", dropChance = 27.6 },
+			},
+		},
+		{
+			npcID = 258968,
+			name = "Overlord Mugg",
+			displayID = 141218,
+			abilities = {
+				{ name = "Mugg's Fury", spellID = 1282387 },
+				{ name = "Set of Maces", spellID = 1282393 },
+				{ name = "Set of Mauls", spellID = 1282394 },
+				{ name = "Crushing Slam", spellID = 1282397 },
+			},
+			loot = {
+				{ name = "Emblem of Slamming", itemID = 275009, quality = 3, slot = "Trinket", dropChance = 22.6 },
+				{ name = "Mugg's Crosser", itemID = 275008, quality = 3, slot = "One-Hand Fist Weapon", dropChance = 22.6 },
+				{ name = "Mugg's Jabber", itemID = 275007, quality = 3, slot = "One-Hand Fist Weapon", dropChance = 23.7 },
+				{ name = "Strongly Scented Hood", itemID = 275010, quality = 3, slot = "Cloth Head", dropChance = 22.8 },
 			},
 		},
 	},
@@ -2708,6 +2969,107 @@ AG:RegisterGenerated("shadowfang", {
 				{ name = "Belt of Arugal", itemID = 6392, quality = 3, slot = "Cloth Waist", dropChance = 28.1 },
 				{ name = "Meteor Shard", itemID = 6220, quality = 3, slot = "One-Hand Dagger", dropChance = 29.5 },
 				{ name = "Robes of Arugal", itemID = 6324, quality = 3, slot = "Cloth Chest", dropChance = 29.5 },
+			},
+		},
+	},
+})
+
+AG:RegisterGenerated("shaperterrace", {
+	bosses = {
+		{
+			npcID = 262127,
+			name = "Direhorn Matriarch",
+			displayID = 144515,
+			abilities = {
+				{ name = "Tail Lash", spellID = 1287872 },
+				{ name = "Trihorn Charge", spellID = 1287876 },
+				{ name = "Puncture", spellID = 1287886 },
+			},
+			loot = {
+				{ name = "Regal Direhorn Drape", itemID = 280045, quality = 3, slot = "Back", dropChance = 32.5 },
+				{ name = "Scaleguard Scimitar", itemID = 280022, quality = 3, slot = "One-Hand Sword", dropChance = 31.2 },
+				{ name = "Tooth of the Matriarch", itemID = 280021, quality = 3, slot = "One-Hand Dagger", dropChance = 32.9 },
+			},
+		},
+		{
+			npcID = 261809,
+			name = "Nanaya",
+			displayID = 143832,
+			abilities = {
+				{ name = "Powerful Slam", spellID = 1290463 },
+				{ name = "Sonic Screech", spellID = 1290464 },
+				{ name = "Energize", spellID = 1290506 },
+				{ name = "Energized", spellID = 1290510 },
+				{ name = "Blizzard", spellID = 1291167 },
+				{ name = "Blast Wave", spellID = 1291176 },
+				{ name = "Poison Cloud", spellID = 1291274 },
+				{ name = "Poison", spellID = 1291301 },
+				{ name = "Chain Lightning", spellID = 1291380 },
+			},
+			loot = {
+				{ name = "Leggings of Curation", itemID = 280025, quality = 3, slot = "Cloth Legs", dropChance = 31.8 },
+				{ name = "Legplates of Reinforced Crystal", itemID = 280024, quality = 3, slot = "Plate Legs", dropChance = 31.0 },
+				{ name = "Nanaya's Control Spire", itemID = 280023, quality = 3, slot = "Staff", dropChance = 31.4 },
+				{ name = "Maker's Spark", itemID = 273128, quality = 2, slot = "Miscellaneous", dropChance = 93.5 },
+				{ name = "Blueprint: Arcane Forge", itemID = 273116, quality = 2, slot = "Recipe", dropChance = 4.0 },
+			},
+		},
+		{
+			npcID = 261812,
+			name = "Thunderhoof",
+			displayID = 144514,
+			abilities = {
+				{ name = "Lightning Cloud", spellID = 6535 },
+				{ name = "Thunderclap", spellID = 8078 },
+				{ name = "Shock", spellID = 12553 },
+				{ name = "Chain Lightning", spellID = 1310513 },
+			},
+			loot = {
+				{ name = "Deep Jungle Rifle", itemID = 280020, quality = 3, slot = "Gun", dropChance = 29.6 },
+				{ name = "Dinofrill Casque", itemID = 280019, quality = 3, slot = "Mail Head", dropChance = 32.6 },
+				{ name = "Hammer of Thundering Hooves", itemID = 280018, quality = 3, slot = "Two-Hand Mace", dropChance = 32.0 },
+			},
+		},
+		{
+			npcID = 253201,
+			name = "Titanosaur",
+			displayID = 142989,
+			abilities = {
+				{ name = "Mighty Blow", spellID = 1294312 },
+				{ name = "Terrifying Roar", spellID = 1294313 },
+			},
+			loot = {
+				{ name = "Deeproar Cord", itemID = 280011, quality = 3, slot = "Cloth Waist", dropChance = 52.5 },
+				{ name = "Gargantuan Wristguards", itemID = 280010, quality = 3, slot = "Plate Wrist", dropChance = 49.9 },
+				{ name = "Titanosaur Scale Pendant", itemID = 280009, quality = 3, slot = "Neck", dropChance = 48.6 },
+			},
+		},
+		{
+			npcID = 261811,
+			name = "Tor'Rel",
+			displayID = 143039,
+			abilities = {
+				{ name = "Berserk", spellID = 1287747 },
+				{ name = "Fiery Talons", spellID = 1287756 },
+			},
+			loot = {
+				{ name = "Frostfang Mail Vest", itemID = 280013, quality = 3, slot = "Mail Chest", dropChance = 29.5 },
+				{ name = "Raptorscale Bulwark", itemID = 280014, quality = 3, slot = "Shield", dropChance = 30.9 },
+				{ name = "Talon of Tor'Rel", itemID = 280012, quality = 3, slot = "One-Hand Sword", dropChance = 32.4 },
+			},
+		},
+		{
+			npcID = 261813,
+			name = "Venomridge",
+			displayID = 144511,
+			abilities = {
+				{ name = "Tendon Rip", spellID = 3604 },
+				{ name = "Poison Bolt Volley", spellID = 1310365 },
+			},
+			loot = {
+				{ name = "Octoclaw Chain Boots", itemID = 280017, quality = 3, slot = "Mail Feet", dropChance = 28.6 },
+				{ name = "Spiderchitin Wrap", itemID = 280016, quality = 3, slot = "Leather Chest", dropChance = 29.6 },
+				{ name = "Venomvessel Ring", itemID = 280015, quality = 3, slot = "Finger", dropChance = 33.7 },
 			},
 		},
 	},

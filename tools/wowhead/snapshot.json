@@ -1,6 +1,6 @@
 {
  "source": "https://www.wowhead.com/forever (zone pages, 'drops' listview)",
- "fetched": "2026-11-16",
+ "fetched": "2026-11-16 (City of Dalaran, Krol'dok Stronghold, The Shaper's Terrace: 2026-12-06)",
  "format": {
   "drop": [
    "itemID",
@@ -10249,7 +10249,268 @@
   },
   "16544": {
    "title": "City of Dalaran",
-   "drops": []
+   "drops": [
+    [
+     273031,
+     "Runemender's Seal",
+     3,
+     11,
+     4,
+     -2,
+     27,
+     245999
+    ],
+    [
+     273032,
+     "Bonebinder's Signet",
+     3,
+     11,
+     4,
+     -2,
+     25,
+     247126
+    ],
+    [
+     273033,
+     "Gravespike Repeater",
+     3,
+     15,
+     2,
+     18,
+     26,
+     247126
+    ],
+    [
+     273034,
+     "Ephemeral Grips",
+     3,
+     10,
+     4,
+     1,
+     27,
+     245999
+    ],
+    [
+     273035,
+     "Mana-Warped Chain Shirt",
+     3,
+     5,
+     4,
+     3,
+     27,
+     245999
+    ],
+    [
+     273036,
+     "Graveweave Bindings",
+     3,
+     9,
+     4,
+     1,
+     26,
+     247126
+    ],
+    [
+     273037,
+     "Felbough Arm",
+     3,
+     17,
+     2,
+     6,
+     29,
+     246003
+    ],
+    [
+     273038,
+     "Garb of Fallen Felbark",
+     3,
+     5,
+     4,
+     2,
+     29,
+     246003
+    ],
+    [
+     273039,
+     "Blightleaf Rope",
+     3,
+     6,
+     4,
+     1,
+     29,
+     246003
+    ],
+    [
+     273040,
+     "Spine of the Devourer",
+     3,
+     17,
+     2,
+     10,
+     28,
+     246008
+    ],
+    [
+     273041,
+     "Slitherwrap Girdle",
+     3,
+     6,
+     4,
+     2,
+     28,
+     246008
+    ],
+    [
+     273042,
+     "Manascale Treads",
+     3,
+     8,
+     4,
+     3,
+     28,
+     246008
+    ],
+    [
+     273043,
+     "Wand of Mana Concentration",
+     3,
+     15,
+     2,
+     19,
+     27,
+     246016
+    ],
+    [
+     273044,
+     "Violet Sorcerer's Robes",
+     3,
+     5,
+     4,
+     1,
+     27,
+     246016
+    ],
+    [
+     273045,
+     "Drape of Shifting Energy",
+     3,
+     16,
+     4,
+     -6,
+     27,
+     246016
+    ],
+    [
+     273046,
+     "Guardian's Dualblade",
+     3,
+     17,
+     2,
+     1,
+     28,
+     246017
+    ],
+    [
+     273047,
+     "Unstable Crystalline Shoulderpads",
+     3,
+     3,
+     4,
+     2,
+     28,
+     246017
+    ],
+    [
+     273048,
+     "Refractory Scaleguards",
+     3,
+     7,
+     4,
+     3,
+     28,
+     246017
+    ],
+    [
+     273049,
+     "Archmagister's Faceted Pendant",
+     3,
+     2,
+     4,
+     -3,
+     30,
+     246020
+    ],
+    [
+     273051,
+     "Violet Sorcerer's Mantle",
+     3,
+     3,
+     4,
+     1,
+     30,
+     246020
+    ],
+    [
+     273052,
+     "Ponderous Orb",
+     3,
+     23,
+     4,
+     -5,
+     30,
+     246020
+    ],
+    [
+     273053,
+     "Tendonscraper Dagger",
+     3,
+     21,
+     2,
+     15,
+     28,
+     247032
+    ],
+    [
+     273054,
+     "Cartilage Shapers",
+     3,
+     10,
+     4,
+     2,
+     28,
+     247032
+    ],
+    [
+     273055,
+     "Bonepile Gaze",
+     3,
+     14,
+     4,
+     6,
+     28,
+     247032
+    ],
+    [
+     273099,
+     "Blueprint: Spinning Wheel",
+     2,
+     0,
+     9,
+     2,
+     0,
+     246017
+    ],
+    [
+     286992,
+     "Construct's Grips",
+     3,
+     10,
+     4,
+     3,
+     28,
+     246664
+    ]
+   ]
   },
   "16550": {
    "title": "The Drowned City",
@@ -11107,7 +11368,228 @@
   },
   "16667": {
    "title": "The Shaper's Terrace",
-   "drops": []
+   "drops": [
+    [
+     15680,
+     "Triumphant Chestpiece",
+     2,
+     5,
+     4,
+     3,
+     60,
+     261752
+    ],
+    [
+     272028,
+     "Freya's Sigil",
+     3,
+     0,
+     12,
+     0,
+     0,
+     261809
+    ],
+    [
+     273116,
+     "Blueprint: Arcane Forge",
+     2,
+     0,
+     9,
+     8,
+     0,
+     261809
+    ],
+    [
+     273128,
+     "Maker's Spark",
+     2,
+     0,
+     15,
+     1,
+     0,
+     261809
+    ],
+    [
+     280009,
+     "Titanosaur Scale Pendant",
+     3,
+     2,
+     4,
+     -3,
+     58,
+     253201
+    ],
+    [
+     280010,
+     "Gargantuan Wristguards",
+     3,
+     9,
+     4,
+     4,
+     58,
+     253201
+    ],
+    [
+     280011,
+     "Deeproar Cord",
+     3,
+     6,
+     4,
+     1,
+     58,
+     253201
+    ],
+    [
+     280012,
+     "Talon of Tor'Rel",
+     3,
+     13,
+     2,
+     7,
+     58,
+     261811
+    ],
+    [
+     280013,
+     "Frostfang Mail Vest",
+     3,
+     5,
+     4,
+     3,
+     58,
+     261811
+    ],
+    [
+     280014,
+     "Raptorscale Bulwark",
+     3,
+     14,
+     4,
+     6,
+     58,
+     261811
+    ],
+    [
+     280015,
+     "Venomvessel Ring",
+     3,
+     11,
+     4,
+     -2,
+     58,
+     261813
+    ],
+    [
+     280016,
+     "Spiderchitin Wrap",
+     3,
+     5,
+     4,
+     2,
+     58,
+     261813
+    ],
+    [
+     280017,
+     "Octoclaw Chain Boots",
+     3,
+     8,
+     4,
+     3,
+     58,
+     261813
+    ],
+    [
+     280018,
+     "Hammer of Thundering Hooves",
+     3,
+     17,
+     2,
+     5,
+     58,
+     261812
+    ],
+    [
+     280019,
+     "Dinofrill Casque",
+     3,
+     1,
+     4,
+     3,
+     58,
+     261812
+    ],
+    [
+     280020,
+     "Deep Jungle Rifle",
+     3,
+     15,
+     2,
+     3,
+     58,
+     261812
+    ],
+    [
+     280021,
+     "Tooth of the Matriarch",
+     3,
+     13,
+     2,
+     15,
+     58,
+     262127
+    ],
+    [
+     280022,
+     "Scaleguard Scimitar",
+     3,
+     13,
+     2,
+     7,
+     58,
+     262127
+    ],
+    [
+     280023,
+     "Nanaya's Control Spire",
+     3,
+     17,
+     2,
+     10,
+     58,
+     261809
+    ],
+    [
+     280024,
+     "Legplates of Reinforced Crystal",
+     3,
+     7,
+     4,
+     4,
+     58,
+     261809
+    ],
+    [
+     280025,
+     "Leggings of Curation",
+     3,
+     7,
+     4,
+     1,
+     58,
+     261809
+    ],
+    [
+     280045,
+     "Regal Direhorn Drape",
+     3,
+     16,
+     4,
+     -6,
+     58,
+     262127
+    ]
+   ]
   },
   "16732": {
    "title": "Excavation Site: Wetlands",
@@ -11226,7 +11708,238 @@
   },
   "16842": {
    "title": "Krol'dok Stronghold",
-   "drops": []
+   "drops": [
+    [
+     273101,
+     "Blueprint: Expert Campfire",
+     2,
+     0,
+     9,
+     5,
+     0,
+     258966
+    ],
+    [
+     274995,
+     "Slavecrusher Scepter",
+     3,
+     13,
+     2,
+     4,
+     39,
+     258966
+    ],
+    [
+     274996,
+     "Resistance Breaker Spaulder",
+     3,
+     3,
+     4,
+     3,
+     39,
+     258966
+    ],
+    [
+     274997,
+     "Chain of Binding",
+     3,
+     6,
+     4,
+     3,
+     39,
+     258966
+    ],
+    [
+     274998,
+     "Shadowlight Athame",
+     3,
+     21,
+     2,
+     15,
+     40,
+     258972
+    ],
+    [
+     274999,
+     "Shadecaster's Leggings",
+     3,
+     7,
+     4,
+     1,
+     40,
+     258972
+    ],
+    [
+     275000,
+     "Zarmok's Plated Signet",
+     3,
+     11,
+     4,
+     -2,
+     40,
+     258972
+    ],
+    [
+     275001,
+     "Bloodied Gutslicer",
+     3,
+     17,
+     2,
+     8,
+     40,
+     259281
+    ],
+    [
+     275002,
+     "War Handler's Gaze",
+     3,
+     1,
+     4,
+     2,
+     40,
+     259281
+    ],
+    [
+     275003,
+     "Worgbinder's Treads",
+     3,
+     8,
+     4,
+     4,
+     40,
+     259281
+    ],
+    [
+     275004,
+     "Chain of the Corruptor",
+     3,
+     2,
+     4,
+     -3,
+     41,
+     258964
+    ],
+    [
+     275005,
+     "Krol'dok Warplate Chest",
+     3,
+     5,
+     4,
+     4,
+     41,
+     258964
+    ],
+    [
+     275006,
+     "Krol'dok Warplate Helmet",
+     3,
+     1,
+     4,
+     4,
+     41,
+     258964
+    ],
+    [
+     275007,
+     "Mugg's Jabber",
+     3,
+     13,
+     2,
+     13,
+     42,
+     258968
+    ],
+    [
+     275008,
+     "Mugg's Crosser",
+     3,
+     13,
+     2,
+     13,
+     42,
+     258968
+    ],
+    [
+     275009,
+     "Emblem of Slamming",
+     3,
+     12,
+     4,
+     -4,
+     42,
+     258968
+    ],
+    [
+     275010,
+     "Strongly Scented Hood",
+     3,
+     1,
+     4,
+     1,
+     42,
+     258968
+    ],
+    [
+     279857,
+     "Kroog's Backscratcher",
+     3,
+     13,
+     2,
+     15,
+     38,
+     262716
+    ],
+    [
+     279863,
+     "Black Horn Necklace",
+     3,
+     2,
+     4,
+     -3,
+     38,
+     262716
+    ],
+    [
+     286428,
+     "Band of Bossman",
+     3,
+     11,
+     4,
+     -2,
+     40,
+     264773
+    ],
+    [
+     286429,
+     "Big-Belly Belt",
+     3,
+     6,
+     4,
+     1,
+     40,
+     264773
+    ],
+    [
+     286430,
+     "Toofbreaker",
+     3,
+     13,
+     2,
+     4,
+     40,
+     264773
+    ],
+    [
+     287010,
+     "Outrider's Gloves",
+     3,
+     10,
+     4,
+     2,
+     39,
+     258102
+    ]
+   ]
   },
   "16919": {
    "title": "The Hall of Thanes",
@@ -11649,6 +12362,30 @@
   "264172": "Umbra",
   "264177": "Gill",
   "269104": "Moontouched Wanderer",
-  "269111": "Gortek the Apprentice"
+  "269111": "Gortek the Apprentice",
+  "245999": "Arcane Anomaly",
+  "246003": "Fel Ancient",
+  "246008": "Mana Devourer",
+  "246016": "Arcanic Enigma",
+  "246017": "Unstable Sentinel",
+  "246020": "Shade of the Archmage",
+  "246664": "Fragmented Sentry",
+  "247032": "Lyn the Ignored",
+  "247126": "Atrexis the Grave Knight",
+  "253201": "Titanosaur",
+  "258102": "Twilight Outrider",
+  "258964": "Nar'gurk",
+  "258966": "Slavecrusher Grox",
+  "258968": "Overlord Mugg",
+  "258972": "Twilight Commander Zarmok",
+  "259281": "War Handler Ashka",
+  "261752": "Devilsaur",
+  "261809": "Nanaya",
+  "261811": "Tor'Rel",
+  "261812": "Thunderhoof",
+  "261813": "Venomridge",
+  "262127": "Direhorn Matriarch",
+  "262716": "Kroog",
+  "264773": "Bossman Toof"
  }
 }
