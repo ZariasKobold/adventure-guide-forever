@@ -66,6 +66,7 @@ All guide data comes from Wowhead's Forever database and guides, through the too
 
 ## Status (Dec 6, 2026)
 
+- **v0.10.1** (not yet tested in game): Suggested Gear tab has a Dungeon menu (shared with the Gear tab, `AG.InstanceOptions`) that narrows every pick to one dungeon, "Where I am now" included (`plan.instance`, `SuggestGear` opts.instance).
 - **v0.10.0** (not yet tested in game): loot value per run on each dungeon page, and `AdventureGuideForeverAPI` for Auctionator Profit Guide (a sibling addon in `AuctionatorProfitGuide/`, its own repo), whose Gather tab ranks dungeons by it. Boss loot only (trash isn't in the data); bind type comes from the client (`C_Item.GetItemInfo` bindType 1 = soulbound).
 
 - **v0.9.3**: the menu bar button is back after Collections (v0.9.2 put it off-screen past the bar's end): the row is re-spaced after Blizzard's layout instead of joining it. Verified in game Dec 1, 2026. `/ag micro` reports positions.

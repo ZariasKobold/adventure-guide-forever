@@ -32,7 +32,9 @@ local function levelRange()
 	return f.minLevel or math.max(1, level - 10), f.maxLevel or level
 end
 
-local function instanceOptions()
+-- Dungeon menu entries: Any, Where I am now, then every instance (the Suggested Gear tab
+-- uses it too).
+function AG.InstanceOptions()
 	local here = AG:DetectInstance()
 	local inst = here and AG:GetInstance(here)
 	local out = {
@@ -45,6 +47,7 @@ local function instanceOptions()
 	end
 	return out
 end
+local instanceOptions = AG.InstanceOptions
 
 local function optionList(list, labelOf)
 	return function()

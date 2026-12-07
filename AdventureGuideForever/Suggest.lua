@@ -313,7 +313,8 @@ AG.PLAN_SLOTS = {
 	{ key = "offhand", count = 1, equip = { 17 } }, { key = "ranged", count = 1, equip = { 18 } },
 }
 
--- Best picks for a class, spec, and level. opts: { quests = false } leaves quest rewards out.
+-- Best picks for a class, spec, and level. opts: { quests = false } leaves quest rewards out,
+-- faction drops the other side's quests, instance keeps only what comes from that instance.
 -- Returns { { slot, label, picks = { { itemID, name, quality, item, score, source } }, alternatives } }.
 function AG:SuggestGear(classID, specKey, level, opts)
 	opts = opts or {}
@@ -326,7 +327,7 @@ function AG:SuggestGear(classID, specKey, level, opts)
 			local sources = self:ItemSources(g.itemID)
 			local keep = {}
 			for _, s in ipairs(sources) do
-				if opts.quests ~= false or not s.questID then
+				if (opts.quests ~= false or not s.questID) and (not opts.instance or s.instKey == opts.instance) then
 					if not (s.side and opts.faction and s.side ~= opts.faction) then keep[#keep + 1] = s end
 				end
 			end

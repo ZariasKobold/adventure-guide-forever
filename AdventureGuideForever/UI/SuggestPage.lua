@@ -1,6 +1,7 @@
 -- The Suggested Gear tab: the best piece per slot you can get from dungeon bosses and
 -- quests at a level, for a class and spec (yours by default), compared with what you're
--- wearing. Settings live in AdventureGuideForeverDB.plan; blank means "yours".
+-- wearing. Settings live in AdventureGuideForeverDB.plan; blank means "yours". The Dungeon
+-- menu narrows it to one dungeon ("Where I am now" follows you in).
 
 local _, AG = ...
 local UI = AG.UI
@@ -21,6 +22,13 @@ local function target()
 	end
 	local isMe = classID == myClass and level == myLevel
 	return classID, spec, level, isMe
+end
+
+-- The dungeon picked, if any, resolving "here" to where you are (nil when you're not in one).
+local function chosenInstance()
+	local v = settings().instance
+	if v == "here" then return AG:DetectInstance() end
+	return v
 end
 
 local function refresh()
@@ -99,8 +107,14 @@ function AG:CreatePlanBar(docPage)
 		refresh()
 	end)
 
+	bar.instance = UI.Dropdown(bar, 240, "Dungeon", AG.InstanceOptions,
+		function() return settings().instance end,
+		function(v) settings().instance = v; refresh() end)
+	bar.instance:SetPoint("RIGHT", bar.wishAll, "LEFT", -8, 0)
+
 	bar.Sync = function(self)
 		self.class:Sync()
+		self.instance:Sync()
 		self.spec:Sync()
 		self.quests:Sync()
 		local _, _, level = target()
@@ -129,20 +143,28 @@ function AG:RenderPlan(doc)
 	self.frame.header:SetText("Suggested Gear")
 	local classID, specKey, level, isMe = target()
 	local spec = self:GetSpec(classID, specKey)
+	local instKey = chosenInstance()
+	self.planPicks = {}
+	if settings().instance == "here" and not instKey then
+		doc:Paragraph("You're not in a dungeon or raid right now. Once you're inside, this shows the best of what "
+			.. "drops there for you. Or pick a dungeon from the Dungeon menu.", { color = { 0.6, 0.6, 0.6 } })
+		return
+	end
+	local inst = instKey and self:GetInstance(instKey)
 	local plan, weights = self:SuggestGear(classID, specKey, level,
-		{ quests = settings().quests, faction = self:PlayerFaction() })
+		{ quests = settings().quests, faction = self:PlayerFaction(), instance = instKey })
 
-	doc:Paragraph(string.format("Best dungeon gear for a level %d %s %s: boss drops%s you can use at that level.",
-		level, spec and spec.name or "", self.CLASS_NAMES[classID] or "",
+	doc:Paragraph(string.format("Best %s gear for a level %d %s %s: boss drops%s you can use at that level.",
+		inst and inst.name or "dungeon", level, spec and spec.name or "", self.CLASS_NAMES[classID] or "",
 		settings().quests and " and quest rewards" or ""), { font = "GameFontNormal", color = { 1, 1, 1 } })
 	doc:Paragraph("Scored by: " .. self:WeightLine(weights) .. ". These are simple suggestions, not the last word.",
 		{ font = "GameFontHighlightSmall", color = { 0.6, 0.6, 0.6 } })
 
-	self.planPicks = {}
 	local upgrades = 0
+	local emptyText = inst and ("Nothing from " .. inst.name .. " at this level.") or "Nothing from dungeons yet at this level."
 	for _, slot in ipairs(plan) do
 		if #slot.picks == 0 then
-			doc:Row(nil, "|cff888888" .. (slot.label or slot.slot) .. "|r", "Nothing from dungeons yet at this level.", nil)
+			doc:Row(nil, "|cff888888" .. (slot.label or slot.slot) .. "|r", emptyText, nil)
 		end
 		for _, pick in ipairs(slot.picks) do
 			self.planPicks[#self.planPicks + 1] = pick.itemID
@@ -174,6 +196,11 @@ function AG:RenderPlan(doc)
 					end,
 				})
 		end
+	end
+	if inst and #self.planPicks == 0 then
+		doc:Paragraph(string.format("Nothing from %s fits a level %d %s. %s", inst.name, level,
+			self.CLASS_NAMES[classID] or "", (inst.minLevel or 0) > level and "Try a higher level, or another dungeon."
+			or "Try another dungeon, or include quest rewards."), { color = { 0.6, 0.6, 0.6 } })
 	end
 	if isMe then
 		doc:Paragraph(upgrades > 0 and string.format("%d upgrade%s over what you're wearing.", upgrades, upgrades == 1 and "" or "s")

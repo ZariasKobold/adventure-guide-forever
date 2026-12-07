@@ -786,6 +786,23 @@ class ItemDataTests(unittest.TestCase):
         rows = to_py(lua.globals().agf_rows)
         self.assertGreater(len(rows), 10)
         self.assertTrue(any("New slot" in (r["note"] or "") for r in rows))
+        # The Dungeon menu narrows every pick to that dungeon; "here" outside one shows a note.
+        lua.execute("agf_rows = {}")
+        ag.db.plan.instance = "deadmines"
+        ag.RenderPlan(ag, lua.globals().agf_doc)
+        self.assertTrue(to_py(ag.planPicks))
+        lua.execute("agf_rows = {}")
+        ag.db.plan.instance = "here"
+        ag.DetectInstance = lambda self: None
+        ag.RenderPlan(ag, lua.globals().agf_doc)
+        self.assertFalse(to_py(lua.globals().agf_rows))
+
+    def test_suggested_gear_by_dungeon(self):
+        lua, ag = load_built()
+        plan = to_py(ag.SuggestGear(ag, 1, "fury", 25, lua.eval("{ faction = 'Horde', instance = 'deadmines' }"))[0])
+        picks = [p for s in plan for p in s["picks"]]
+        self.assertTrue(picks)
+        self.assertTrue(all(p["source"]["instKey"] == "deadmines" for p in picks))
 
     def test_filter_gear_by_dungeon(self):
         lua, ag = load_built()

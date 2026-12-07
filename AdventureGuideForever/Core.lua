@@ -97,7 +97,7 @@ end
 local defaults = {
 	wishlist = {},       -- [itemID] = true
 	gear = { usable = true, minQuality = 2 }, -- Gear tab filters (nil = any; levels nil = follow yours)
-	plan = { quests = true }, -- Suggested Gear tab: classID, spec, level (nil = yours)
+	plan = { quests = true }, -- Suggested Gear tab: classID, spec, level (nil = yours), instance (nil = any, "here")
 	options = {
 		zoneCard = true,     -- briefing card when you enter a dungeon or raid
 		bossCard = true,     -- boss card when you target a boss
