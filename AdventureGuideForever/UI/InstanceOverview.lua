@@ -89,8 +89,14 @@ AG.CREDITS = "Sources: levels, bosses, abilities, quests, and loot from Wowhead'
 -- What a run is worth from boss drops (LootValue.lua), with the best bosses and items.
 function AG:RenderLootValue(doc, instKey)
 	local v = self:LootValue(instKey, UI.QueueRefresh)
-	if v.total <= 0 and v.pending == 0 then return end
 	doc:Heading("Loot value per run")
+	if v.total <= 0 and v.pending == 0 then
+		doc:Paragraph(v.unknownChance > 0
+			and "Its boss loot is known, but not how often each item drops, so there's no estimate yet."
+			or "No boss loot is known for this dungeon yet, so there's no estimate. It'll appear once Wowhead lists its drops.",
+			{ color = { 0.6, 0.6, 0.6 } })
+		return
+	end
 	local how = v.priced
 		and "Tradeable items at their auction house value (from Auctionator Profit Guide), soulbound items at what a vendor pays."
 		or "At vendor prices. With Auctionator Profit Guide installed, tradeable items count at their auction house value."
